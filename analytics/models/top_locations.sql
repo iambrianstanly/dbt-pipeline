@@ -1,7 +1,7 @@
 SELECT
     job_location,
-    COUNT (*) AS count
+    COUNT (*) AS postings
 FROM {{ ref('job_postings')}}
 GROUP BY job_location
-ORDER BY count DESC
+ORDER BY postings DESC
 LIMIT 10;

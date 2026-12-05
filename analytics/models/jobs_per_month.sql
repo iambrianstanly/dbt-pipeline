@@ -1,8 +1,7 @@
 SELECT 
   DATE_TRUNC ('month', search_date) as month,
-  search_term,
-  COUNT (*) as count
-
+  search_term AS role,
+  COUNT (*) AS postings
 FROM {{ ref('job_postings')}}
-GROUP BY month, search_term
-ORDER BY month, search_term;
+GROUP BY month, role
+ORDER BY month, role;
